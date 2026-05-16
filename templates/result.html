@@ -1,35 +1,90 @@
-
-
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title></title>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result — Spam Mail Detector</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 580px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .result-icon { font-size: 64px; margin-bottom: 16px; }
+        .result-label { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .spam-label { color: #d32f2f; }
+        .ham-label  { color: #2e7d32; }
+        .result-box {
+            margin: 24px 0;
+            padding: 16px;
+            background: #f8f8f8;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+            word-break: break-word;
+        }
+        .result-box span { font-weight: 600; color: #333; }
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .badge-spam { background: #fff3f3; color: #d32f2f; }
+        .badge-ham  { background: #f0fff4; color: #2e7d32; }
+        a.back-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 12px 32px;
+            background: #6c63ff;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        a.back-btn:hover { background: #5a52d5; }
+        footer { margin-top: 24px; font-size: 12px; color: #aaa; }
+        footer a { color: #6c63ff; text-decoration: none; }
+    </style>
 </head>
 <body>
-
-	<header>
-		<div class="container">
-		<div id="brandname">
-			ML App
-		</div>
-		<h2>Spam Detector For SMS Messages</h2>
-		
-	</div>
-	</header>
-	<p style="color:blue;font-size:20;text-align: center;"><b>Results for Comment</b></p>
-	<div class="results">
-
-
-		
-	{% if prediction == 1%}
-	<h2 style="color:red;">Spam</h2>
-	{% elif prediction == 0%}
-	<h2 style="color:blue;">Not a Spam (It is a Ham)</h2>
-	{% endif %}
-
-	</div>
-
+    <div class="card">
+        {% if prediction == "SPAM" %}
+            <div class="result-icon">🚫</div>
+            <div class="result-label spam-label">This is SPAM</div>
+            <div class="badge badge-spam">Spam Detected</div>
+        {% else %}
+            <div class="result-icon">✅</div>
+            <div class="result-label ham-label">Not Spam (Ham)</div>
+            <div class="badge badge-ham">Looks Safe</div>
+        {% endif %}
+        <div class="result-box">
+            <span>Your message:</span><br>{{ message }}
+        </div>
+        <a href="/" class="back-btn">Check Another Message</a>
+    </div>
+    <footer>
+        Original project by <a href="https://github.com/imsanjoykb/Automated-Spam-Mail-Detection-and-Flask-Deployment" target="_blank">imsanjoykb</a> &nbsp;·&nbsp; Modified by [Your Group Name]
+    </footer>
 </body>
 </html>
