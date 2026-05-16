@@ -68,3 +68,13 @@ pip install -r requirements.txt
 ## Copyright
 Sanjoy Biswas | Data Science | Machine Learning | Deep Learning
 
+## Modifications by BSE-6 Group
+- Fixed Python 3.12 compatibility (replaced sklearn.externals.joblib with joblib)
+- Added Python threading to log predictions in background
+- Created testing.py with 3 unittest test functions
+- Tested REST API using Postman
+- Improved HTML/CSS frontend design
+- Deployed to Hugging Face Spaces
+
+## Group Members
+- [Saad Jaffar (FA23-BSE-056), Muhammad Faareh Ishaq (FA23-BSE-021)]
